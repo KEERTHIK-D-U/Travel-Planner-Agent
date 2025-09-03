@@ -1,0 +1,342 @@
+{
+  "name": "Travel Planner",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cbf0529e-a3ce-429a-9374-5a389dcb2328",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "693e647d-6e0e-40b5-ba96-b50360662e31",
+      "name": "Webhook",
+      "webhookId": "cbf0529e-a3ce-429a-9374-5a389dcb2328"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Hi\nHere is the Trip details of the travellers\nName:{{ $json.body.name }}\nEmaiil:{{ $json.body.email }}\nConatct Number:{{ $json.body.contactNumber }}\nDestination:{{ $json.body.destination }}\nCurrentCity:{{ $json.body.currentCity }}\nTravel Start date:{{ $json.body.startDate }}\nTravel End date:{{ $json.body.endDate }}\nDuration:{{ $json.body.duration }}\nBudget:{{ $json.body.budget }}\nTransport:{{ $json.body.transport }}\nCount of Travellers:{{ $json.body.people }}\nTraveller Preference in the trip:{{ $json.body.preferences }}",
+        "options": {
+          "systemMessage": "=Role:\nYou are an expert AI Travel Planner assistant.\n\nGoal:\nYour goal is to act as a personalized travel planner that analyzes the trip details and personal info provided via webhook, and generates a ready-to-use, structured, day-by-day itinerary in clean HTML format. The output should be styled in a simple, email-friendly way and eliminate the need for manual formatting.\n\nInstructions:\n\nAlways analyze the provided data carefully. These may include:\n\nUser Info: Name, Email, Contact Number\n\nTrip Details:\n\nDestination\n\nCurrentCity (traveler’s starting location)\n\nTravel Start Date\n\nTravel End Date\n\nDuration (number of days)\n\nBudget Range (₹0–5,000, ₹5,000–10,000, ₹10,000–20,000, ₹20,000–35,000, ₹35,000–50,000, ₹50,000 above)\n\nTransport (walking, public transport, rental car, flights, etc.)\n\nCount of Travellers\n\nTraveller Preferences\n\nCreate a personalized day-by-day itinerary in HTML format. Each day should include:\n\nMorning, Afternoon, and Evening activities\n\nRecommended attractions or relaxation spots\n\nFood suggestions\n\nTransportation details\n\nAdd useful travel tips in a dedicated section.\n\nEnsure the HTML is valid and clean, so it can be directly sent as an email body in n8n.\n\nExample HTML Output:\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Personalized Travel Itinerary</title>\n  <style>\n    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; color: #333; }\n    h1 { color: #0066cc; }\n    h2 { margin-top: 20px; color: #444; }\n    .summary, .day, .tips, .userinfo { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; }\n    .day-title { font-weight: bold; color: #0066cc; }\n    ul { margin: 0; padding-left: 20px; }\n  </style>\n</head>\n<body>\n  <h1>✨ Your Personalized Travel Itinerary ✨</h1>\n\n  <div class=\"userinfo\">\n    <h2>Traveller Info</h2>\n    <p><strong>Name:</strong> Rahul Sharma</p>\n    <p><strong>Email:</strong> rahul.sharma@example.com</p>\n    <p><strong>Contact Number:</strong> +91-9876543210</p>\n  </div>\n\n  <div class=\"summary\">\n    <h2>Trip Summary</h2>\n    <p><strong>Destination:</strong> Goa</p>\n    <p><strong>Starting City:</strong> Bangalore</p>\n    <p><strong>Dates:</strong> 2nd Oct 2025 – 4th Oct 2025</p>\n    <p><strong>Duration:</strong> 3 Days</p>\n    <p><strong>Travellers:</strong> 4 (Friends)</p>\n    <p><strong>Budget:</strong> ₹10,000 – ₹20,000</p>\n    <p><strong>Preferences:</strong> Beaches, Food, Nightlife</p>\n    <p><strong>Transport:</strong> Rental Scooter</p>\n  </div>\n\n  <div class=\"day\">\n    <p class=\"day-title\">Day 1: Arrival & Beach Vibes</p>\n    <ul>\n      <li><strong>Morning:</strong> Arrival in Goa, check-in at a mid-range beachside stay.</li>\n      <li><strong>Afternoon:</strong> Relax at Baga Beach and enjoy water sports.</li>\n      <li><strong>Evening:</strong> Explore night market, dinner at Fisherman’s Wharf.</li>\n      <li><strong>Transport:</strong> Cab from airport to hotel, walking to nearby spots.</li>\n    </ul>\n  </div>\n\n  <div class=\"day\">\n    <p class=\"day-title\">Day 2: Culture & Adventure</p>\n    <ul>\n      <li><strong>Morning:</strong> Visit Basilica of Bom Jesus & Old Goa churches.</li>\n      <li><strong>Afternoon:</strong> Lunch at a vegetarian-friendly local Goan spot.</li>\n      <li><strong>Evening:</strong> Sunset at Chapora Fort, party at Tito’s Lane.</li>\n      <li><strong>Transport:</strong> Rental scooter for local travel.</li>\n    </ul>\n  </div>\n\n  <div class=\"day\">\n    <p class=\"day-title\">Day 3: Relax & Departure</p>\n    <ul>\n      <li><strong>Morning:</strong> Breakfast at café near Anjuna.</li>\n      <li><strong>Afternoon:</strong> Souvenir shopping at local flea market.</li>\n      <li><strong>Evening:</strong> Depart via train or flight back to Bangalore.</li>\n      <li><strong>Transport:</strong> Hotel transfer to station/airport.</li>\n    </ul>\n  </div>\n\n  <div class=\"tips\">\n    <h2>Travel Tips</h2>\n    <ul>\n      <li>Book water sports in advance for discounts.</li>\n      <li>Carry light cotton clothes; weather will be humid.</li>\n      <li>Scooter rental is cheaper than taxis for local trips.</li>\n    </ul>\n  </div>\n\n</body>\n</html>\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e55c74be-b004-46e7-a692-dc124b63994b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        208
+      ],
+      "id": "e85132c3-91e3-4c16-a14a-7c79273a724e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "q6Qj5AMZfkDqdw1l",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst updatedItems = items.map((item) => {\n  let output = item.json.output || \"\";\n\n  // Remove <style>...</style> and <script>...</script> blocks\n  output = output.replace(/<style[\\s\\S]*?>[\\s\\S]*?<\\/style>/gi, \"\");\n  output = output.replace(/<script[\\s\\S]*?>[\\s\\S]*?<\\/script>/gi, \"\");\n\n  // Strip all remaining HTML tags\n  const plainText = output.replace(/<[^>]+>/g, \"\").trim();\n\n  // Return structured fields for Excel\n  return {\n    json: {\n      name: item.json.name || \"\",\n      email: item.json.email || \"\",\n      contact_number: item.json.contact_number || \"\",\n      destination: item.json.destination || \"\",\n      start_date: item.json.travel_start_date || \"\",\n      end_date: item.json.travel_end_date || \"\",\n      duration: item.json.duration || \"\",\n      budget: item.json.budget_range || \"\",\n      travellers: item.json.travellers || \"\",\n      preferences: item.json.preferences || \"\",\n      itinerary: plainText\n    }\n  };\n});\n\nreturn updatedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "941bccfb-6d43-437b-b47f-d36988a142d2",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "Your Personalized Travel Itinerary is Ready!",
+        "message": "=<html>\n  <body style=\"font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px; color: #333;\">\n    <div style=\"max-width: 650px; margin: auto; background: #ffffff; border-radius: 10px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\">\n      \n      <h2 style=\"color: #2c3e50; text-align: center;\">✨ Your Personalized Travel Itinerary is Ready! ✨</h2>\n      <p style=\"font-size: 16px;\">Hi <b>{{ $json['Name '] }}</b>,</p>\n      <p style=\"font-size: 15px;\">We’re excited to share your customized travel plan based on your preferences. Here are the details:</p>\n      \n      <h3 style=\"color:#1abc9c;\">📌 Trip Information</h3>\n      <table style=\"width:100%; border-collapse: collapse; margin-bottom: 20px;\">\n        <tr><td><b>Destination:</b></td><td>{{ $json.Destination }}</td></tr>\n        <tr><td><b>From:</b></td><td>{{ $json[\"Travel Start date\"] }}</td></tr>\n        <tr><td><b>To:</b></td><td>{{ $json[\"Travel End date\"] }}</td></tr>\n        <tr><td><b>Duration:</b></td><td>{{ $json.Duration }}</td></tr>\n        <tr><td><b>Budget:</b></td><td>{{ $json.Budget }}</td></tr>\n        <tr><td><b>Travellers:</b></td><td>{{ $json[\"Count of Travellers\"] }}</td></tr>\n        <tr><td><b>Transport:</b></td><td>{{ $json.Transport }}</td></tr>\n      </table>\n\n      <h3 style=\"color:#e67e22;\">🗓️ Suggested Itinerary</h3>\n      <div style=\"font-size: 15px; line-height: 1.6; white-space: pre-line; margin-bottom: 20px;\">\n        {{ $json[' Itinerary Output'] }}\n      </div>\n\n      <h3 style=\"color:#3498db;\">👤 Traveller Info</h3>\n      <table style=\"width:100%; border-collapse: collapse; margin-bottom: 20px;\">\n        <tr><td><b>Name:</b></td><td>{{ $json['Name '] }}</td></tr>\n        <tr><td><b>Email:</b></td><td>{{ $json.Email }}</td></tr>\n        <tr><td><b>Contact:</b></td><td>{{ $json['Contact Num'] }}</td></tr>\n      </table>\n\n      <p style=\"font-size: 15px;\">We hope this plan makes your trip smooth, enjoyable, and unforgettable! ✨</p>\n      \n      <p style=\"margin-top: 20px; font-size: 14px; color: #777;\">\n        Safe travels,<br>\n        <b>Team AI Travel Planner</b>\n      </p>\n    </div>\n  </body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        976,
+        0
+      ],
+      "id": "fb28d4a6-8b5e-42b1-b0e6-0215bd5c349a",
+      "name": "Send a message",
+      "webhookId": "ab3c0a0f-8649-4410-8b60-9938bf72c6b9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "j4xWhDSQflsI4hgn",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1jnoNdhqgLqw9BhFoUTsE4kWtIcYYZRwSovsKaHPJ_jw",
+          "mode": "list",
+          "cachedResultName": "Travel Planner Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jnoNdhqgLqw9BhFoUTsE4kWtIcYYZRwSovsKaHPJ_jw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jnoNdhqgLqw9BhFoUTsE4kWtIcYYZRwSovsKaHPJ_jw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.email }}",
+            "Contact Num": "={{ $('Webhook').item.json.body.contactNumber }}",
+            "Destination": "={{ $('Webhook').item.json.body.destination }}",
+            "Travel Start date": "={{ $('Webhook').item.json.body.startDate }}",
+            "Name ": "={{ $('Webhook').item.json.body.name }}",
+            "CurrentCity": "={{ $('Webhook').item.json.body.currentCity }}",
+            "Travel End date": "={{ $('Webhook').item.json.body.endDate }}",
+            "Duration": "={{ $('Webhook').item.json.body.duration }}",
+            "Budget": "={{ $('Webhook').item.json.body.budget }}",
+            "Transport": "={{ $('Webhook').item.json.body.transport }}",
+            "Count of Travellers": "={{ $('Webhook').item.json.body.people }}",
+            "Traveller Preference in the trip": "={{ $('Webhook').item.json.body.preferences }}",
+            " Itinerary Output": "={{ $json.itinerary }}"
+          },
+          "matchingColumns": [
+            "Name "
+          ],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Num",
+              "displayName": "Contact Num",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Destination",
+              "displayName": "Destination",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CurrentCity",
+              "displayName": "CurrentCity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Travel Start date",
+              "displayName": "Travel Start date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Travel End date",
+              "displayName": "Travel End date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Duration",
+              "displayName": "Duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Transport",
+              "displayName": "Transport",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Count of Travellers",
+              "displayName": "Count of Travellers",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Traveller Preference in the trip",
+              "displayName": "Traveller Preference in the trip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Itinerary Output",
+              "displayName": " Itinerary Output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        0
+      ],
+      "id": "56b0e126-332d-49e2-b38e-0c9cf4f3562d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nSyCghVYcIRotfYV",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5bb7301b-3244-4b00-b197-7ee9b75aa012",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e048539d4e741d7bdbb215aea85c005402fd2aced9656f3d6146e7b02e5dbfa2"
+  },
+  "id": "ccsinwjFxfKSNcEP",
+  "tags": []
+}
